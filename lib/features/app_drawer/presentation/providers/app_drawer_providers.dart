@@ -4,6 +4,7 @@ import 'package:nan_retro/features/app_drawer/data/datasources/app_drawer_local_
 import 'package:nan_retro/features/app_drawer/data/repositories/app_drawer_repository_impl.dart';
 import 'package:nan_retro/features/app_drawer/domain/entities/drawer_view_mode.dart';
 import 'package:nan_retro/features/app_drawer/domain/repositories/app_drawer_repository.dart';
+import 'package:nan_retro/features/app_drawer/domain/usecases/filter_apps.dart';
 import 'package:nan_retro/features/launcher/domain/entities/installed_app.dart';
 import 'package:nan_retro/features/launcher/presentation/providers/launcher_providers.dart';
 
@@ -47,4 +48,37 @@ final sortedInstalledAppsProvider = Provider<List<InstalledApp>>((ref) {
   final sorted = List<InstalledApp>.from(apps)
     ..sort((a, b) => a.label.toLowerCase().compareTo(b.label.toLowerCase()));
   return sorted;
+});
+
+/// Use case provider for filtering installed apps by search query.
+final filterAppsUseCaseProvider = Provider<FilterApps>((ref) {
+  return const FilterApps();
+});
+
+/// Active search query in the App Drawer.
+final drawerSearchQueryProvider =
+    NotifierProvider<DrawerSearchQueryNotifier, String>(
+  DrawerSearchQueryNotifier.new,
+);
+
+class DrawerSearchQueryNotifier extends Notifier<String> {
+  @override
+  String build() => '';
+
+  void setQuery(String value) {
+    state = value;
+  }
+
+  void clear() {
+    state = '';
+  }
+}
+
+/// Filtered list of installed apps matching [drawerSearchQueryProvider].
+final filteredDrawerAppsProvider = Provider<List<InstalledApp>>((ref) {
+  final apps = ref.watch(sortedInstalledAppsProvider);
+  final query = ref.watch(drawerSearchQueryProvider);
+  return ref
+      .watch(filterAppsUseCaseProvider)
+      .call(FilterAppsParams(apps: apps, query: query));
 });

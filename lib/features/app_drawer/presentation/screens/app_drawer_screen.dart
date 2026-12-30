@@ -14,19 +14,56 @@ import 'package:nan_retro/features/theme/domain/entities/retro_theme_extension.d
 
 /// App Drawer screen showing all installed apps in a switchable
 /// Grid or A–Z List view with a bottom floating search bar.
-class AppDrawerScreen extends ConsumerWidget {
+class AppDrawerScreen extends ConsumerStatefulWidget {
   const AppDrawerScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AppDrawerScreen> createState() => _AppDrawerScreenState();
+}
+
+class _AppDrawerScreenState extends ConsumerState<AppDrawerScreen> {
+  late final TextEditingController _searchController;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController(
+      text: ref.read(drawerSearchQueryProvider),
+    );
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _launchTopResult(List<InstalledApp> apps) async {
+    if (apps.isEmpty) return;
+    final top = apps.first;
+    await ref.read(launchAppUseCaseProvider).call(
+          LaunchAppParams(
+            packageName: top.packageName,
+            className: top.className,
+          ),
+        );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final retro = RetroThemeExtension.of(context);
     final textTheme = Theme.of(context).textTheme;
     final viewMode = ref.watch(drawerViewModeProvider);
     final columns = ref.watch(drawerColumnsProvider);
-    final apps = ref.watch(sortedInstalledAppsProvider);
+    final apps = ref.watch(filteredDrawerAppsProvider);
 
     return PopScope(
       canPop: true,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) {
+          ref.read(drawerSearchQueryProvider.notifier).clear();
+        }
+      },
       child: Scaffold(
         body: RetroSunsetBackground(
           showSunset: false,
@@ -79,6 +116,11 @@ class AppDrawerScreen extends ConsumerWidget {
                     AppDimensions.spaceMd,
                   ),
                   child: RetroSearchBar(
+                    controller: _searchController,
+                    onChanged: (value) {
+                      ref.read(drawerSearchQueryProvider.notifier).setQuery(value);
+                    },
+                    onSubmitted: (_) => _launchTopResult(apps),
                     menuItems: [
                       PopupMenuItem<String>(
                         value: DrawerViewMode.grid.storageValue,

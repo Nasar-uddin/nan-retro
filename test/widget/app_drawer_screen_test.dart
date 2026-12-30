@@ -121,4 +121,43 @@ void main() {
     await tester.pump();
     expect(fakeRepo.lastLaunchedPackage, 'com.test.browser');
   });
+
+  testWidgets('AppDrawerScreen filters live, opens top result on Enter, and shows empty state',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final fakeRepo = _FakeLauncherRepository(sampleApps);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          launcherRepositoryProvider.overrideWithValue(fakeRepo),
+        ],
+        child: MaterialApp(
+          theme: AppThemeBuilder.build(LauncherThemeData.defaultSynthwave),
+          home: const AppDrawerScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final searchField = find.byType(TextField);
+    await tester.enterText(searchField, 'cam');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Camera'), findsOneWidget);
+    expect(find.text('Alarm'), findsNothing);
+    expect(find.text('Browser'), findsNothing);
+
+    // Pressing Enter launches top matching app.
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pump();
+    expect(fakeRepo.lastLaunchedPackage, 'com.test.camera');
+
+    // Empty state when no apps match.
+    await tester.enterText(searchField, 'nonexistent');
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.noAppsFound), findsOneWidget);
+  });
 }
