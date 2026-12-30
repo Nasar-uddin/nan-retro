@@ -7,3 +7,6 @@ Requirement is on [requirements.md](requirements.md) and Implementation plan is 
 
 ## Test case rule:
  - Write unit and widget test case after each feature implementation
+
+## Import rule:
+ - Don't import file like "import '../core/constants/app_strings.dart';", instead import like "import 'package:nan_retro/core/constants/app_strings.dart';"

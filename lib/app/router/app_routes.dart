@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+
+import 'package:nan_retro/core/constants/app_strings.dart';
+import 'package:nan_retro/features/home/presentation/screens/home_screen.dart';
+
+/// Centralized route name constants and route generation.
+abstract final class AppRoutes {
+  static const String home = '/';
+  static const String appDrawer = '/app-drawer';
+  static const String settings = '/settings';
+  static const String themeGallery = '/theme-gallery';
+  static const String themeEditor = '/theme-editor';
+  static const String onboarding = '/onboarding';
+
+  /// Generates routes for the application.
+  static Route<dynamic> onGenerateRoute(RouteSettings routeSettings) {
+    switch (routeSettings.name) {
+      case home:
+        return MaterialPageRoute<void>(
+          settings: routeSettings,
+          builder: (_) => const HomeScreen(),
+        );
+      default:
+        return MaterialPageRoute<void>(
+          settings: routeSettings,
+          builder: (_) => const Scaffold(
+            body: Center(
+              child: Text(AppStrings.routeNotFound),
+            ),
+          ),
+        );
+    }
+  }
+}
