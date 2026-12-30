@@ -21,19 +21,19 @@ Flutter + Kotlin, Android 8.0 (API 26) and later, portrait phones, fully offline
 | About | Version, licenses, privacy statement |
 
 ## Phase 1: Project setup and Android bridge
-- [ ] Create the Flutter project; add Riverpod and `shared_preferences`.
-- [ ] Configure the activity: `MAIN`, `HOME`, `DEFAULT` intent filters and `singleTask`.
-- [ ] Add the `<queries>` entry for launcher activities.
-- [ ] Write the Kotlin platform channel: list apps, get icons, launch, app info, uninstall (`REQUEST_DELETE_PACKAGES`).
-- [ ] Send install, update and uninstall events to Flutter.
+- [x] Create the Flutter project; add Riverpod and `shared_preferences`.
+- [x] Configure the activity: `MAIN`, `HOME`, `DEFAULT` intent filters and `singleTask`.
+- [x] Add the `<queries>` entry for launcher activities.
+- [x] Write the Kotlin platform channel: list apps, get icons, launch, app info, uninstall (`REQUEST_DELETE_PACKAGES`).
+- [x] Send install, update and uninstall events to Flutter.
 
 **Done when:** the app can be set as home and launches any installed app.
 
 ## Phase 2: Theme foundation
-- [ ] Define the theme JSON model and a `ThemeExtension`.
-- [ ] Bundle the fonts.
-- [ ] Build shared widgets: app tile, dock, search bar, sunset background.
-- [ ] Add the Synthwave theme as the default.
+- [x] Define the theme JSON model and a `ThemeExtension`.
+- [x] Bundle the fonts.
+- [x] Build shared widgets: app tile, dock, search bar, sunset background.
+- [x] Add the Synthwave theme as the default.
 
 **Done when:** all colors, fonts and corner shapes come from the theme file.
 

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'package:nan_retro/core/constants/app_dimensions.dart';
 import 'package:nan_retro/core/constants/app_strings.dart';
+import 'package:nan_retro/core/widgets/retro_sunset_background.dart';
 
-/// Minimal placeholder Home screen created as part of the base architecture.
+/// Placeholder Home screen wired to the Phase 2 theme foundation.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -13,25 +13,27 @@ class HomeScreen extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(AppDimensions.spaceXl),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  AppStrings.homePlaceholderTitle,
-                  style: textTheme.headlineMedium,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: AppDimensions.spaceSm),
-                Text(
-                  AppStrings.homePlaceholderSubtitle,
-                  style: textTheme.bodyMedium,
-                  textAlign: TextAlign.center,
-                ),
-              ],
+      body: RetroSunsetBackground(
+        child: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(AppDimensions.spaceXl),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    AppStrings.homePlaceholderTitle,
+                    style: textTheme.headlineMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: AppDimensions.spaceSm),
+                  Text(
+                    AppStrings.homePlaceholderSubtitle,
+                    style: textTheme.bodyMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
             ),
           ),
         ),

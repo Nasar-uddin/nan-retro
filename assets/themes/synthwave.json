@@ -1,0 +1,48 @@
+{
+  "id": "synthwave",
+  "name": "Synthwave",
+  "colors": {
+    "backgroundTop": "#170926",
+    "backgroundBottom": "#250E44",
+    "surface": "#D91B0A2E",
+    "primaryText": "#FFF5FF",
+    "secondaryText": "#E2D4F0",
+    "iconGlyph": "#1B0A2A",
+    "neonGlow": "#E879F9",
+    "borderGlow": "#D946EF",
+    "horizonLine": "#E879F9",
+    "gridLine": "#C026D3",
+    "sunsetColors": [
+      "#FFE066",
+      "#FFB347",
+      "#FF8A4C",
+      "#FF6188",
+      "#FF4FA3",
+      "#EC409A"
+    ],
+    "tileAccents": [
+      "#FF63B8",
+      "#FFB84D",
+      "#5AE4EA",
+      "#B18CFF"
+    ]
+  },
+  "typography": {
+    "displayFont": "Monoton",
+    "bodyFont": "SpaceMono"
+  },
+  "shapes": {
+    "tileRadius": 16.0,
+    "dockRadius": 28.0,
+    "searchBarRadius": 999.0,
+    "batteryRadius": 999.0,
+    "borderWidth": 1.5
+  },
+  "effects": {
+    "glowBlurRadius": 14.0,
+    "showSunset": true,
+    "showGrid": true,
+    "gridOpacity": 0.72,
+    "iconStyle": "monochrome"
+  }
+}
