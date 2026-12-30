@@ -38,10 +38,10 @@ Flutter + Kotlin, Android 8.0 (API 26) and later, portrait phones, fully offline
 **Done when:** all colors, fonts and corner shapes come from the theme file.
 
 ## Phase 3: Core screens
-- [ ] **Home:** clock, date, battery, favorites, labelled dock, swipe up for all apps.
-- [ ] **App drawer:** grid and A–Z list, bottom search bar, 3-dot menu to switch view (saved).
-- [ ] **Search:** filter as you type, open the top result with Enter, empty state.
-- [ ] Make Home and Back return to or stay on Home.
+- [x] **Home:** clock, date, battery, favorites, labelled dock, swipe up for all apps.
+- [x] **App drawer:** grid and A–Z list, bottom search bar, 3-dot menu to switch view (saved).
+- [x] **Search:** filter as you type, open the top result with Enter, empty state.
+- [x] Make Home and Back return to or stay on Home.
 
 **Done when:** the three screens match the design and work with real apps.
 

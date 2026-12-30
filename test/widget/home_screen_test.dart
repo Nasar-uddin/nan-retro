@@ -161,4 +161,51 @@ void main() {
 
     expect(drawerOpened, isTrue);
   });
+
+  testWidgets('Back stays on Home and returns to Home from AppDrawer',
+      (tester) async {
+    tester.view.physicalSize = const Size(412, 915);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final fakeRepo = _FakeLauncherRepository(sampleApps);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          launcherRepositoryProvider.overrideWithValue(fakeRepo),
+          currentTimeProvider.overrideWith(
+            (ref) => Stream.value(DateTime(2026, 12, 30, 18, 14)),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppThemeBuilder.build(LauncherThemeData.defaultSynthwave),
+          initialRoute: AppRoutes.home,
+          onGenerateRoute: AppRoutes.onGenerateRoute,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Back on Home stays on Home.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeScreen), findsOneWidget);
+
+    // Swipe up to open real AppDrawerScreen, then Back returns to Home.
+    await tester.fling(find.byType(HomeScreen), const Offset(0, -300), 1000);
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.allAppsTitle), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.text(AppStrings.allAppsTitle), findsNothing);
+  });
 }
