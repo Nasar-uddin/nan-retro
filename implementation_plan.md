@@ -2,6 +2,24 @@
 
 Flutter + Kotlin, Android 8.0 (API 26) and later, portrait phones, fully offline.
 
+
+## Pages that will be in the MVP
+| Page | What it does |
+| --- | --- |
+| Onboarding | Set as default launcher, pick a starting theme |
+| Home | Clock, date, battery, favorite apps, dock |
+| App drawer and search | All apps, A–Z list or grid, search box |
+| App options (bottom sheet) | Pin, rename, hide, app info, uninstall |
+| Settings | Entry point to every option below |
+| Theme gallery | Preview and apply built-in themes |
+| Theme editor | Change colors, font, icon style, effects |
+| Layout and gestures | Grid size, dock, swipe and tap actions |
+| Folders (overlay) | Group apps on the home screen |
+| Hidden apps | View and restore hidden apps |
+| Wallpaper picker | Retro wallpapers or your own image |
+| Backup and restore | Export or import layout and themes as a file |
+| About | Version, licenses, privacy statement |
+
 ## Phase 1: Project setup and Android bridge
 - [ ] Create the Flutter project; add Riverpod and `shared_preferences`.
 - [ ] Configure the activity: `MAIN`, `HOME`, `DEFAULT` intent filters and `singleTask`.

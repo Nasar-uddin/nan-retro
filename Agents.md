@@ -1,3 +1,5 @@
+Requirement is on [requirements.md](requirements.md) and Implementation plan is on [implementation_Plan.md](implementation_plan.md).
+
 ## Code styles:
  - Should strictly follow clean code architecture
  - All static values should be on a file and class.
