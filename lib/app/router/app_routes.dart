@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:nan_retro/core/constants/app_strings.dart';
+import 'package:nan_retro/features/app_drawer/presentation/screens/app_drawer_screen.dart';
 import 'package:nan_retro/features/home/presentation/screens/home_screen.dart';
 
 /// Centralized route name constants and route generation.
@@ -19,6 +20,11 @@ abstract final class AppRoutes {
         return MaterialPageRoute<void>(
           settings: routeSettings,
           builder: (_) => const HomeScreen(),
+        );
+      case appDrawer:
+        return MaterialPageRoute<void>(
+          settings: routeSettings,
+          builder: (_) => const AppDrawerScreen(),
         );
       default:
         return MaterialPageRoute<void>(
