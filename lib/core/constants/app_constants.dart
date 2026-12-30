@@ -62,4 +62,13 @@ abstract final class AppConstants {
 
   /// Date separator displayed between weekday and day/month.
   static const String dateSeparator = ' · ';
+
+  /// Keyword match groups (in slot order) for default primary dock apps:
+  /// Call, Message, Browser, Camera.
+  static const List<List<String>> defaultDockKeywordGroups = <List<String>>[
+    <String>['phone', 'call', 'dialer'],
+    <String>['message', 'messages', 'sms', 'mms'],
+    <String>['browser', 'chrome', 'firefox', 'edge', 'brave', 'opera', 'internet'],
+    <String>['camera', 'cam'],
+  ];
 }

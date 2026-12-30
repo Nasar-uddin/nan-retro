@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:nan_retro/core/constants/app_colors.dart';
 import 'package:nan_retro/core/constants/app_dimensions.dart';
 import 'package:nan_retro/core/constants/app_strings.dart';
+import 'package:nan_retro/core/widgets/monochrome_app_icon.dart';
 import 'package:nan_retro/core/widgets/retro_search_bar.dart';
 import 'package:nan_retro/core/widgets/retro_sunset_background.dart';
 import 'package:nan_retro/features/app_drawer/domain/entities/drawer_view_mode.dart';
@@ -243,7 +245,6 @@ class _AppAlphabeticalListView extends ConsumerWidget {
         }
 
         final app = entry.app!;
-        final colorIndex = entry.colorIndex!;
         final iconBytes = ref
             .watch(
               appIconProvider((
@@ -267,31 +268,10 @@ class _AppAlphabeticalListView extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(vertical: AppDimensions.spaceXs),
             child: Row(
               children: [
-                Container(
-                  width: AppDimensions.drawerListIconSize,
-                  height: AppDimensions.drawerListIconSize,
-                  decoration: BoxDecoration(
-                    color: retro.tileAccentAt(colorIndex),
-                    borderRadius: BorderRadius.circular(retro.tileRadius * 0.7),
-                  ),
-                  alignment: Alignment.center,
-                  child: iconBytes != null && iconBytes.isNotEmpty
-                      ? ClipRRect(
-                          borderRadius:
-                              BorderRadius.circular(retro.tileRadius * 0.5),
-                          child: Image.memory(
-                            iconBytes,
-                            width: AppDimensions.drawerListIconSize * 0.62,
-                            height: AppDimensions.drawerListIconSize * 0.62,
-                            fit: BoxFit.contain,
-                            gaplessPlayback: true,
-                          ),
-                        )
-                      : Icon(
-                          Icons.apps_rounded,
-                          size: AppDimensions.drawerListIconSize * 0.5,
-                          color: retro.iconGlyph,
-                        ),
+                MonochromeAppIcon(
+                  size: AppDimensions.drawerListIconSize,
+                  borderRadius: BorderRadius.circular(retro.tileRadius * 0.7),
+                  iconBytes: iconBytes,
                 ),
                 const SizedBox(width: AppDimensions.spaceMd),
                 Expanded(
@@ -301,7 +281,9 @@ class _AppAlphabeticalListView extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis,
                     style: textTheme.bodyLarge?.copyWith(
                       fontFamily: retro.bodyFont,
-                      color: retro.primaryText,
+                      color: retro.primaryText.withValues(
+                        alpha: AppColors.monochromeLabelOpacity,
+                      ),
                     ),
                   ),
                 ),

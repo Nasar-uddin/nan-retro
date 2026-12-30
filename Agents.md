@@ -10,3 +10,6 @@ Requirement is on [requirements.md](requirements.md) and Implementation plan is 
 
 ## Import rule:
  - Don't import file like "import '../core/constants/app_strings.dart';", instead import like "import 'package:nan_retro/core/constants/app_strings.dart';"
+
+## Git commit rule:
+ - Do not commit changes unless the user explicitly asks to commit in that message.

@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nan_retro/core/constants/app_strings.dart';
+import 'package:nan_retro/core/widgets/monochrome_app_icon.dart';
 import 'package:nan_retro/core/widgets/retro_app_tile.dart';
 import 'package:nan_retro/core/widgets/retro_dock.dart';
 import 'package:nan_retro/core/widgets/retro_search_bar.dart';
@@ -34,6 +37,26 @@ void main() {
     await tester.tap(find.text('Camera'));
     await tester.pump();
     expect(tapped, isTrue);
+    expect(find.byType(MonochromeAppIcon), findsOneWidget);
+  });
+
+  testWidgets('MonochromeAppIcon applies grayscale filter to icon bytes', (tester) async {
+    // 1x1 transparent PNG.
+    final pngBytes = base64Decode(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+    );
+
+    await tester.pumpWidget(
+      _wrap(
+        RetroAppTile(
+          label: 'Browser',
+          iconBytes: pngBytes,
+        ),
+      ),
+    );
+
+    expect(find.byType(ColorFiltered), findsOneWidget);
+    expect(find.byType(Image), findsOneWidget);
   });
 
   testWidgets('RetroDock renders all child tiles', (tester) async {

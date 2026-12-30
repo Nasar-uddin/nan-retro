@@ -117,7 +117,9 @@ final homeFavoritesProvider = Provider<List<InstalledApp>>((ref) {
 
 /// Resolves the ordered list of apps shown in the Home dock.
 ///
-/// Falls back to the first installed apps when no dock apps are saved yet.
+/// When no dock apps are saved yet, picks Call, Message, Browser, and Camera
+/// (matching installed app label/package keywords) and fills any remaining
+/// slots from the remaining installed apps.
 final homeDockAppsProvider = Provider<List<InstalledApp>>((ref) {
   final layout = ref.watch(homeLayoutProvider);
   final apps = ref.watch(installedAppsProvider).value ?? const <InstalledApp>[];
@@ -137,5 +139,42 @@ final homeDockAppsProvider = Provider<List<InstalledApp>>((ref) {
     return resolved;
   }
 
-  return apps.take(layout.dockSlots).toList(growable: false);
+  final selected = <InstalledApp>[];
+  final usedKeys = <String>{};
+
+  for (final keywords in AppConstants.defaultDockKeywordGroups) {
+    if (selected.length >= layout.dockSlots) break;
+    final match = _findFirstMatchingApp(apps, keywords, usedKeys);
+    if (match != null) {
+      selected.add(match);
+      usedKeys.add(match.componentKey);
+    }
+  }
+
+  for (final app in apps) {
+    if (selected.length >= layout.dockSlots) break;
+    if (usedKeys.add(app.componentKey)) {
+      selected.add(app);
+    }
+  }
+
+  return selected;
 });
+
+InstalledApp? _findFirstMatchingApp(
+  List<InstalledApp> apps,
+  List<String> keywords,
+  Set<String> usedKeys,
+) {
+  for (final keyword in keywords) {
+    for (final app in apps) {
+      if (usedKeys.contains(app.componentKey)) continue;
+      final label = app.label.toLowerCase();
+      final pkg = app.packageName.toLowerCase();
+      if (label.contains(keyword) || pkg.contains(keyword)) {
+        return app;
+      }
+    }
+  }
+  return null;
+}

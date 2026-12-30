@@ -1,11 +1,13 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:nan_retro/core/constants/app_colors.dart';
 import 'package:nan_retro/core/constants/app_dimensions.dart';
+import 'package:nan_retro/core/widgets/monochrome_app_icon.dart';
 import 'package:nan_retro/features/theme/domain/entities/retro_theme_extension.dart';
 
-/// Theme-aware rounded-square retro app tile with accent fill, drop shadow,
-/// monochrome glyph (or real app icon bytes), and centered label below.
+/// Monochrome, low-stimulation rounded-square app tile with black-and-white
+/// icon artwork and muted label below.
 class RetroAppTile extends StatelessWidget {
   const RetroAppTile({
     super.key,
@@ -17,6 +19,7 @@ class RetroAppTile extends StatelessWidget {
     this.onTap,
     this.onLongPress,
     this.tileSize = AppDimensions.appTileSize,
+    this.showLabel = true,
   });
 
   final String label;
@@ -27,12 +30,12 @@ class RetroAppTile extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final double tileSize;
+  final bool showLabel;
 
   @override
   Widget build(BuildContext context) {
     final retro = RetroThemeExtension.of(context);
     final textTheme = Theme.of(context).textTheme;
-    final resolvedAccent = accentColor ?? retro.tileAccentAt(colorIndex);
     final borderRadius = BorderRadius.circular(retro.tileRadius);
 
     return Semantics(
@@ -47,59 +50,31 @@ class RetroAppTile extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: tileSize,
-                height: tileSize,
-                decoration: BoxDecoration(
-                  color: resolvedAccent,
-                  borderRadius: borderRadius,
-                  boxShadow: <BoxShadow>[
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.42),
-                      blurRadius: 10,
-                      offset: const Offset(0, 5),
+              MonochromeAppIcon(
+                size: tileSize,
+                borderRadius: borderRadius,
+                iconBytes: iconBytes,
+                fallbackIcon: icon,
+              ),
+              if (showLabel) ...[
+                const SizedBox(height: AppDimensions.spaceSm),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: textTheme.labelMedium?.copyWith(
+                    color: retro.primaryText.withValues(
+                      alpha: AppColors.monochromeLabelOpacity,
                     ),
-                  ],
+                    fontFamily: retro.bodyFont,
+                  ),
                 ),
-                alignment: Alignment.center,
-                child: _buildIcon(retro),
-              ),
-              const SizedBox(height: AppDimensions.spaceSm),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: textTheme.labelMedium?.copyWith(
-                  color: retro.primaryText,
-                  fontFamily: retro.bodyFont,
-                ),
-              ),
+              ],
             ],
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildIcon(RetroThemeExtension retro) {
-    if (iconBytes != null && iconBytes!.isNotEmpty) {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(retro.tileRadius * 0.65),
-        child: Image.memory(
-          iconBytes!,
-          width: tileSize * 0.62,
-          height: tileSize * 0.62,
-          fit: BoxFit.contain,
-          gaplessPlayback: true,
-        ),
-      );
-    }
-
-    return Icon(
-      icon ?? Icons.apps_rounded,
-      size: tileSize * 0.5,
-      color: retro.iconGlyph,
     );
   }
 }

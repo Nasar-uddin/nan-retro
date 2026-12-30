@@ -71,9 +71,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             gridHeightFraction: AppDimensions.homeGridHeightFraction,
             child: SafeArea(
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppDimensions.spaceLg,
-                  vertical: AppDimensions.spaceMd,
+                padding: const EdgeInsets.fromLTRB(
+                  AppDimensions.spaceLg,
+                  AppDimensions.spaceMd,
+                  AppDimensions.spaceLg,
+                  AppDimensions.spaceSm,
                 ),
                 child: Column(
                   children: [
@@ -84,38 +86,39 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     const Spacer(flex: 4),
                     if (favorites.isNotEmpty)
-                      Flexible(
-                        flex: 6,
-                        child: GridView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: favorites.length,
-                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: layout.favoritesColumns,
-                            mainAxisSpacing: AppDimensions.spaceLg,
-                            crossAxisSpacing: AppDimensions.spaceSm,
-                            mainAxisExtent: AppDimensions.dockHeight,
-                          ),
-                          itemBuilder: (context, index) {
-                            return LauncherAppTile(
-                              app: favorites[index],
-                              colorIndex: index,
-                            );
-                          },
+                      GridView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: favorites.length,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: layout.favoritesColumns,
+                          mainAxisSpacing: AppDimensions.spaceLg,
+                          crossAxisSpacing: AppDimensions.spaceSm,
+                          mainAxisExtent: AppDimensions.dockHeight,
+                        ),
+                        itemBuilder: (context, index) {
+                          return LauncherAppTile(
+                            app: favorites[index],
+                            colorIndex: index,
+                          );
+                        },
+                      ),
+                    if (favorites.isNotEmpty && dockApps.isNotEmpty)
+                      const SizedBox(height: AppDimensions.spaceLg),
+                    if (dockApps.isNotEmpty)
+                      Align(
+                        alignment: Alignment.bottomCenter,
+                        child: RetroDock(
+                          children: [
+                            for (var i = 0; i < dockApps.length; i++)
+                              LauncherAppTile(
+                                app: dockApps[i],
+                                colorIndex: i,
+                                showLabel: false,
+                              ),
+                          ],
                         ),
                       ),
-                    const SizedBox(height: AppDimensions.spaceXl),
-                    if (dockApps.isNotEmpty)
-                      RetroDock(
-                        children: [
-                          for (var i = 0; i < dockApps.length; i++)
-                            LauncherAppTile(
-                              app: dockApps[i],
-                              colorIndex: i,
-                            ),
-                        ],
-                      ),
-                    const SizedBox(height: AppDimensions.spaceSm),
                   ],
                 ),
               ),

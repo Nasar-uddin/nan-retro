@@ -14,6 +14,7 @@ class LauncherAppTile extends ConsumerWidget {
     required this.app,
     required this.colorIndex,
     this.tileSize = AppDimensions.appTileSize,
+    this.showLabel = true,
     this.onLaunched,
     this.onLongPress,
   });
@@ -21,6 +22,7 @@ class LauncherAppTile extends ConsumerWidget {
   final InstalledApp app;
   final int colorIndex;
   final double tileSize;
+  final bool showLabel;
   final VoidCallback? onLaunched;
   final VoidCallback? onLongPress;
 
@@ -40,6 +42,7 @@ class LauncherAppTile extends ConsumerWidget {
       iconBytes: iconBytes,
       colorIndex: colorIndex,
       tileSize: tileSize,
+      showLabel: showLabel,
       onLongPress: onLongPress,
       onTap: () async {
         await ref.read(launchAppUseCaseProvider).call(

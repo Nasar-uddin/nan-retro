@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nan_retro/app/router/app_routes.dart';
+import 'package:nan_retro/core/constants/app_dimensions.dart';
 import 'package:nan_retro/core/constants/app_strings.dart';
 import 'package:nan_retro/core/di/core_providers.dart';
+import 'package:nan_retro/core/widgets/retro_dock.dart';
 import 'package:nan_retro/features/home/presentation/providers/home_providers.dart';
 import 'package:nan_retro/features/home/presentation/screens/home_screen.dart';
 import 'package:nan_retro/features/launcher/domain/entities/app_change_event.dart';
@@ -62,7 +64,32 @@ class _FakeLauncherRepository implements LauncherRepository {
 
 void main() {
   final sampleApps = [
-    for (var i = 1; i <= 12; i++)
+    const InstalledApp(
+      label: 'Files',
+      packageName: 'com.test.files',
+      className: 'MainActivity',
+    ),
+    const InstalledApp(
+      label: 'Camera',
+      packageName: 'com.test.camera',
+      className: 'MainActivity',
+    ),
+    const InstalledApp(
+      label: 'Chrome',
+      packageName: 'com.android.chrome',
+      className: 'MainActivity',
+    ),
+    const InstalledApp(
+      label: 'Messages',
+      packageName: 'com.test.messages',
+      className: 'MainActivity',
+    ),
+    const InstalledApp(
+      label: 'Phone',
+      packageName: 'com.test.dialer',
+      className: 'MainActivity',
+    ),
+    for (var i = 1; i <= 7; i++)
       InstalledApp(
         label: 'App $i',
         packageName: 'com.test.app$i',
@@ -70,7 +97,7 @@ void main() {
       ),
   ];
 
-  testWidgets('HomeScreen shows clock, date, battery, dock, and favorites',
+  testWidgets('HomeScreen shows clock, date, battery, icon-only dock, and labeled favorites',
       (tester) async {
     tester.view.physicalSize = const Size(412, 915);
     tester.view.devicePixelRatio = 1.0;
@@ -104,16 +131,25 @@ void main() {
     expect(find.text(AppStrings.batteryLabel), findsOneWidget);
     expect(find.text('82%'), findsOneWidget);
 
-    // Dock shows first 4 apps; favorites show next 8.
-    expect(find.text('App 1'), findsOneWidget);
-    expect(find.text('App 4'), findsOneWidget);
-    expect(find.text('App 5'), findsOneWidget);
-    expect(find.text('App 12'), findsOneWidget);
+    // Primary dock apps (Call, Message, Browser, Camera) hide visible labels.
+    expect(find.text('Phone'), findsNothing);
+    expect(find.text('Messages'), findsNothing);
+    expect(find.text('Chrome'), findsNothing);
+    expect(find.text('Camera'), findsNothing);
 
-    // Tapping a tile launches the real app via repository.
-    await tester.tap(find.text('App 1'));
+    // Dock tiles remain accessible and launch on tap.
+    await tester.tap(find.bySemanticsLabel('Phone'));
     await tester.pump();
-    expect(fakeRepo.lastLaunchedPackage, 'com.test.app1');
+    expect(fakeRepo.lastLaunchedPackage, 'com.test.dialer');
+
+    // Favorites show labels for remaining apps.
+    expect(find.text('Files'), findsOneWidget);
+    expect(find.text('App 1'), findsOneWidget);
+    expect(find.text('App 7'), findsOneWidget);
+
+    // Primary dock sits pinned at bottom of the viewport.
+    final dockBottom = tester.getBottomLeft(find.byType(RetroDock)).dy;
+    expect(dockBottom, closeTo(915 - AppDimensions.spaceSm, 0.5));
   });
 
   testWidgets('Swiping up on HomeScreen navigates to App Drawer route',
