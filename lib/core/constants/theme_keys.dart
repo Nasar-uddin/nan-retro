@@ -2,9 +2,26 @@
 abstract final class ThemeKeys {
   // Asset paths
   static const String synthwaveThemeAsset = 'assets/themes/synthwave.json';
+  static const String arcade8BitThemeAsset = 'assets/themes/arcade_8bit.json';
+  static const String crtThemeAsset = 'assets/themes/crt.json';
+  static const String handheldLcdThemeAsset = 'assets/themes/handheld_lcd.json';
+  static const String desktop90sThemeAsset = 'assets/themes/desktop_90s.json';
 
   // Built-in theme IDs
   static const String idSynthwave = 'synthwave';
+  static const String idArcade8Bit = 'arcade_8bit';
+  static const String idCrt = 'crt';
+  static const String idHandheldLcd = 'handheld_lcd';
+  static const String idDesktop90s = 'desktop_90s';
+
+  /// Ordered mapping of built-in theme IDs to bundled JSON asset paths.
+  static const Map<String, String> builtInThemeAssets = <String, String>{
+    idSynthwave: synthwaveThemeAsset,
+    idArcade8Bit: arcade8BitThemeAsset,
+    idCrt: crtThemeAsset,
+    idHandheldLcd: handheldLcdThemeAsset,
+    idDesktop90s: desktop90sThemeAsset,
+  };
 
   // Font family names (matching pubspec.yaml)
   static const String fontDisplayMonoton = 'Monoton';

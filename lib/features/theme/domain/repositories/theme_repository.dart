@@ -5,6 +5,9 @@ abstract interface class ThemeRepository {
   /// Loads the theme matching [themeId], falling back to Synthwave on error.
   Future<LauncherThemeData> loadThemeById(String themeId);
 
+  /// Loads all built-in launcher themes in display order.
+  Future<List<LauncherThemeData>> loadAllBuiltInThemes();
+
   /// Returns the persisted active theme ID, or the default Synthwave ID.
   String getActiveThemeId();
 

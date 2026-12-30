@@ -14,6 +14,11 @@ final class ThemeRepositoryImpl implements ThemeRepository {
   }
 
   @override
+  Future<List<LauncherThemeData>> loadAllBuiltInThemes() {
+    return _dataSource.loadAllBuiltInThemes();
+  }
+
+  @override
   String getActiveThemeId() {
     return _dataSource.getActiveThemeId();
   }

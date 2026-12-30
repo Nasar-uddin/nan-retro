@@ -16,19 +16,23 @@ final class ThemeLocalDataSource {
   final SharedPreferences sharedPreferences;
   final AssetBundle? _bundle;
 
-  static const Map<String, String> _builtInAssetPaths = <String, String>{
-    ThemeKeys.idSynthwave: ThemeKeys.synthwaveThemeAsset,
-  };
-
   Future<LauncherThemeData> loadThemeById(String themeId) async {
     final assetPath =
-        _builtInAssetPaths[themeId] ?? ThemeKeys.synthwaveThemeAsset;
+        ThemeKeys.builtInThemeAssets[themeId] ?? ThemeKeys.synthwaveThemeAsset;
     try {
       final raw = await (_bundle ?? rootBundle).loadString(assetPath);
       return LauncherThemeModel.fromJsonString(raw);
     } catch (_) {
       return LauncherThemeData.defaultSynthwave;
     }
+  }
+
+  Future<List<LauncherThemeData>> loadAllBuiltInThemes() async {
+    final themes = <LauncherThemeData>[];
+    for (final themeId in ThemeKeys.builtInThemeAssets.keys) {
+      themes.add(await loadThemeById(themeId));
+    }
+    return themes;
   }
 
   String getActiveThemeId() {

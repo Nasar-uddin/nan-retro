@@ -1,0 +1,48 @@
+{
+  "id": "arcade_8bit",
+  "name": "8-bit Arcade",
+  "colors": {
+    "backgroundTop": "#09061A",
+    "backgroundBottom": "#130D33",
+    "surface": "#D9100B28",
+    "primaryText": "#FFF8E7",
+    "secondaryText": "#C7D2FE",
+    "iconGlyph": "#09061A",
+    "neonGlow": "#00E5FF",
+    "borderGlow": "#FFCC00",
+    "horizonLine": "#FF3B30",
+    "gridLine": "#3B82F6",
+    "sunsetColors": [
+      "#FF3B30",
+      "#FF9500",
+      "#FFCC00",
+      "#4CD964",
+      "#00E5FF",
+      "#5856D6"
+    ],
+    "tileAccents": [
+      "#FF3B30",
+      "#FFCC00",
+      "#00E5FF",
+      "#4CD964"
+    ]
+  },
+  "typography": {
+    "displayFont": "Monoton",
+    "bodyFont": "SpaceMono"
+  },
+  "shapes": {
+    "tileRadius": 4.0,
+    "dockRadius": 6.0,
+    "searchBarRadius": 4.0,
+    "batteryRadius": 2.0,
+    "borderWidth": 2.0
+  },
+  "effects": {
+    "glowBlurRadius": 8.0,
+    "showSunset": false,
+    "showGrid": true,
+    "gridOpacity": 0.45,
+    "iconStyle": "monochrome"
+  }
+}

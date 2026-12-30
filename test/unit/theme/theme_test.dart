@@ -95,8 +95,54 @@ void main() {
       expect(loaded.id, ThemeKeys.idSynthwave);
       expect(loaded.name, 'Synthwave');
 
-      await dataSource.setActiveThemeId('arcade');
-      expect(dataSource.getActiveThemeId(), 'arcade');
+      await dataSource.setActiveThemeId(ThemeKeys.idCrt);
+      expect(dataSource.getActiveThemeId(), ThemeKeys.idCrt);
+    });
+
+    test('loads all five built-in themes with distinct IDs and styles', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final dataSource = ThemeLocalDataSource(sharedPreferences: prefs);
+
+      final themes = await dataSource.loadAllBuiltInThemes();
+      expect(themes.length, 5);
+      expect(
+        themes.map((t) => t.id).toList(),
+        <String>[
+          ThemeKeys.idSynthwave,
+          ThemeKeys.idArcade8Bit,
+          ThemeKeys.idCrt,
+          ThemeKeys.idHandheldLcd,
+          ThemeKeys.idDesktop90s,
+        ],
+      );
+      expect(
+        themes.map((t) => t.name).toList(),
+        <String>[
+          'Synthwave',
+          '8-bit Arcade',
+          'CRT',
+          'Handheld LCD',
+          'Desktop 90s',
+        ],
+      );
+      expect(themes.map((t) => t.backgroundTop).toSet().length, 5);
+      expect(themes[1].showSunset, isFalse);
+      expect(themes[1].showGrid, isTrue);
+      expect(themes[2].neonGlow, const Color(0xFF39FF14));
+      expect(themes[3].glowBlurRadius, 0.0);
+      expect(themes[3].showGrid, isFalse);
+      expect(themes[4].tileRadius, 2.0);
+      expect(themes[4].showSunset, isFalse);
+    });
+
+    test('falls back to Synthwave for unknown theme ID', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final dataSource = ThemeLocalDataSource(sharedPreferences: prefs);
+
+      final loaded = await dataSource.loadThemeById('non_existent_theme');
+      expect(loaded.id, ThemeKeys.idSynthwave);
     });
   });
 }

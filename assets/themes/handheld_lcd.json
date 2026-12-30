@@ -1,0 +1,48 @@
+{
+  "id": "handheld_lcd",
+  "name": "Handheld LCD",
+  "colors": {
+    "backgroundTop": "#9BBC0F",
+    "backgroundBottom": "#8BAC0F",
+    "surface": "#CC8BAC0F",
+    "primaryText": "#0F380F",
+    "secondaryText": "#306230",
+    "iconGlyph": "#9BBC0F",
+    "neonGlow": "#306230",
+    "borderGlow": "#0F380F",
+    "horizonLine": "#306230",
+    "gridLine": "#306230",
+    "sunsetColors": [
+      "#9BBC0F",
+      "#8BAC0F",
+      "#7A9A0E",
+      "#5B7D1B",
+      "#306230",
+      "#0F380F"
+    ],
+    "tileAccents": [
+      "#306230",
+      "#0F380F",
+      "#4A7424",
+      "#254C1F"
+    ]
+  },
+  "typography": {
+    "displayFont": "SpaceMono",
+    "bodyFont": "SpaceMono"
+  },
+  "shapes": {
+    "tileRadius": 4.0,
+    "dockRadius": 8.0,
+    "searchBarRadius": 4.0,
+    "batteryRadius": 2.0,
+    "borderWidth": 1.5
+  },
+  "effects": {
+    "glowBlurRadius": 0.0,
+    "showSunset": false,
+    "showGrid": false,
+    "gridOpacity": 0.0,
+    "iconStyle": "monochrome"
+  }
+}

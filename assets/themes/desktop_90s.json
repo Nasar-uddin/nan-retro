@@ -1,0 +1,48 @@
+{
+  "id": "desktop_90s",
+  "name": "Desktop 90s",
+  "colors": {
+    "backgroundTop": "#008080",
+    "backgroundBottom": "#006666",
+    "surface": "#E6C0C0C0",
+    "primaryText": "#111111",
+    "secondaryText": "#2A2A2A",
+    "iconGlyph": "#FFFFFF",
+    "neonGlow": "#000080",
+    "borderGlow": "#000080",
+    "horizonLine": "#808080",
+    "gridLine": "#808080",
+    "sunsetColors": [
+      "#C0C0C0",
+      "#A0A0A0",
+      "#808080",
+      "#008080",
+      "#000080",
+      "#000040"
+    ],
+    "tileAccents": [
+      "#000080",
+      "#808080",
+      "#008080",
+      "#404040"
+    ]
+  },
+  "typography": {
+    "displayFont": "SpaceMono",
+    "bodyFont": "SpaceMono"
+  },
+  "shapes": {
+    "tileRadius": 2.0,
+    "dockRadius": 2.0,
+    "searchBarRadius": 2.0,
+    "batteryRadius": 2.0,
+    "borderWidth": 2.0
+  },
+  "effects": {
+    "glowBlurRadius": 0.0,
+    "showSunset": false,
+    "showGrid": false,
+    "gridOpacity": 0.0,
+    "iconStyle": "monochrome"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "crt",
+  "name": "CRT",
+  "colors": {
+    "backgroundTop": "#050D06",
+    "backgroundBottom": "#0B1A0D",
+    "surface": "#D9081409",
+    "primaryText": "#D8FFD0",
+    "secondaryText": "#8FD88A",
+    "iconGlyph": "#050D06",
+    "neonGlow": "#39FF14",
+    "borderGlow": "#4ADE80",
+    "horizonLine": "#22C55E",
+    "gridLine": "#166534",
+    "sunsetColors": [
+      "#DCFCE7",
+      "#86EFAC",
+      "#4ADE80",
+      "#22C55E",
+      "#15803D",
+      "#14532D"
+    ],
+    "tileAccents": [
+      "#39FF14",
+      "#7CFF6B",
+      "#4ADE80",
+      "#22C55E"
+    ]
+  },
+  "typography": {
+    "displayFont": "SpaceMono",
+    "bodyFont": "SpaceMono"
+  },
+  "shapes": {
+    "tileRadius": 10.0,
+    "dockRadius": 18.0,
+    "searchBarRadius": 12.0,
+    "batteryRadius": 6.0,
+    "borderWidth": 1.5
+  },
+  "effects": {
+    "glowBlurRadius": 10.0,
+    "showSunset": false,
+    "showGrid": true,
+    "gridOpacity": 0.25,
+    "iconStyle": "monochrome"
+  }
+}
