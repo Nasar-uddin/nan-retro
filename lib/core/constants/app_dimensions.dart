@@ -30,4 +30,18 @@ abstract final class AppDimensions {
   static const double dockHeight = 92;
   static const double searchBarHeight = 52;
   static const double borderWidthGlow = 1.5;
+
+  // Home Header
+  static const double homeClockFontSize = 68;
+  static const double batteryPillWidth = 152;
+  static const double batteryPillHeight = 28;
+  static const double batteryBarHeight = 10;
+  static const double batteryBarWidth = 52;
+  static const double homeHorizonFraction = 0.50;
+  static const double homeGridHeightFraction = 0.14;
+
+  // App Drawer
+  static const double drawerHorizonFraction = 0.80;
+  static const double drawerGridHeightFraction = 0.10;
+  static const double drawerListIconSize = 40;
 }

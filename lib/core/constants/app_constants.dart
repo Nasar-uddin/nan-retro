@@ -20,4 +20,46 @@ abstract final class AppConstants {
 
   /// Minimum supported Android API level.
   static const int minAndroidApiLevel = 26;
+
+  /// Weekday abbreviations for the retro home screen date header.
+  static const List<String> weekdayShortNames = <String>[
+    'MON',
+    'TUE',
+    'WED',
+    'THU',
+    'FRI',
+    'SAT',
+    'SUN',
+  ];
+
+  /// Month abbreviations for the retro home screen date header.
+  static const List<String> monthShortNames = <String>[
+    'JAN',
+    'FEB',
+    'MAR',
+    'APR',
+    'MAY',
+    'JUN',
+    'JUL',
+    'AUG',
+    'SEP',
+    'OCT',
+    'NOV',
+    'DEC',
+  ];
+
+  /// Minimum upward swipe velocity (logical px/s) to open the App Drawer.
+  static const double swipeUpVelocityThreshold = 250;
+
+  /// Minimum upward drag distance (logical px) to open the App Drawer.
+  static const double swipeUpDistanceThreshold = 60;
+
+  /// Duration between clock tick checks on the Home screen.
+  static const Duration clockTickInterval = Duration(seconds: 1);
+
+  /// Fallback battery indicator text when the level is unavailable.
+  static const String batteryUnavailable = '--%';
+
+  /// Date separator displayed between weekday and day/month.
+  static const String dateSeparator = ' · ';
 }
