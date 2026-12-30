@@ -106,4 +106,63 @@ final class LauncherThemeData {
     if (tileAccents.isEmpty) return neonGlow;
     return tileAccents[index.abs() % tileAccents.length];
   }
+
+  /// Returns a copy of this theme with the provided fields replaced.
+  LauncherThemeData copyWith({
+    String? id,
+    String? name,
+    Color? backgroundTop,
+    Color? backgroundBottom,
+    Color? surface,
+    Color? primaryText,
+    Color? secondaryText,
+    Color? iconGlyph,
+    Color? neonGlow,
+    Color? borderGlow,
+    Color? horizonLine,
+    Color? gridLine,
+    List<Color>? sunsetColors,
+    List<Color>? tileAccents,
+    String? displayFont,
+    String? bodyFont,
+    double? tileRadius,
+    double? dockRadius,
+    double? searchBarRadius,
+    double? batteryRadius,
+    double? borderWidth,
+    double? glowBlurRadius,
+    bool? showSunset,
+    bool? showGrid,
+    double? gridOpacity,
+    String? iconStyle,
+  }) {
+    return LauncherThemeData(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      backgroundTop: backgroundTop ?? this.backgroundTop,
+      backgroundBottom: backgroundBottom ?? this.backgroundBottom,
+      surface: surface ?? this.surface,
+      primaryText: primaryText ?? this.primaryText,
+      secondaryText: secondaryText ?? this.secondaryText,
+      iconGlyph: iconGlyph ?? this.iconGlyph,
+      neonGlow: neonGlow ?? this.neonGlow,
+      borderGlow: borderGlow ?? this.borderGlow,
+      horizonLine: horizonLine ?? this.horizonLine,
+      gridLine: gridLine ?? this.gridLine,
+      sunsetColors: sunsetColors ?? this.sunsetColors,
+      tileAccents: tileAccents ?? this.tileAccents,
+      displayFont: displayFont ?? this.displayFont,
+      bodyFont: bodyFont ?? this.bodyFont,
+      tileRadius: tileRadius ?? this.tileRadius,
+      dockRadius: dockRadius ?? this.dockRadius,
+      searchBarRadius: searchBarRadius ?? this.searchBarRadius,
+      batteryRadius: batteryRadius ?? this.batteryRadius,
+      borderWidth: borderWidth ?? this.borderWidth,
+      glowBlurRadius: glowBlurRadius ?? this.glowBlurRadius,
+      showSunset: showSunset ?? this.showSunset,
+      showGrid: showGrid ?? this.showGrid,
+      gridOpacity: gridOpacity ?? this.gridOpacity,
+      iconStyle: iconStyle ?? this.iconStyle,
+    );
+  }
 }

@@ -2,11 +2,13 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nan_retro/core/constants/storage_keys.dart';
 import 'package:nan_retro/core/constants/theme_keys.dart';
 import 'package:nan_retro/features/theme/data/datasources/theme_local_datasource.dart';
 import 'package:nan_retro/features/theme/data/models/launcher_theme_model.dart';
 import 'package:nan_retro/features/theme/domain/entities/launcher_theme_data.dart';
 import 'package:nan_retro/features/theme/domain/entities/retro_theme_extension.dart';
+import 'package:nan_retro/features/theme/domain/usecases/calculate_contrast.dart';
 import 'package:nan_retro/features/theme/presentation/app_theme_builder.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -143,6 +145,66 @@ void main() {
 
       final loaded = await dataSource.loadThemeById('non_existent_theme');
       expect(loaded.id, ThemeKeys.idSynthwave);
+    });
+
+    test('saves, updates, loads, and deletes custom themes', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final dataSource = ThemeLocalDataSource(sharedPreferences: prefs);
+
+      final custom = LauncherThemeData.defaultSynthwave.copyWith(
+        id: '${ThemeKeys.customThemeIdPrefix}1',
+        name: 'My Neon',
+        neonGlow: const Color(0xFF00E5FF),
+      );
+      await dataSource.saveCustomTheme(custom);
+
+      final savedList = dataSource.getCustomThemes();
+      expect(savedList.length, 1);
+      expect(savedList.first.name, 'My Neon');
+
+      final loaded = await dataSource.loadThemeById(custom.id);
+      expect(loaded.name, 'My Neon');
+      expect(loaded.neonGlow, const Color(0xFF00E5FF));
+
+      final updated = custom.copyWith(name: 'My Neon v2');
+      await dataSource.saveCustomTheme(updated);
+      expect(dataSource.getCustomThemes().length, 1);
+      expect(dataSource.getCustomThemes().first.name, 'My Neon v2');
+
+      await dataSource.deleteCustomTheme(custom.id);
+      expect(dataSource.getCustomThemes(), isEmpty);
+    });
+
+    test('returns empty list when custom themes JSON is corrupted', () async {
+      SharedPreferences.setMockInitialValues({
+        StorageKeys.customThemesJson: '{invalid json',
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final dataSource = ThemeLocalDataSource(sharedPreferences: prefs);
+
+      expect(dataSource.getCustomThemes(), isEmpty);
+    });
+  });
+
+  group('CalculateContrast', () {
+    test('computes WCAG contrast ratios accurately', () {
+      expect(
+        CalculateContrast.ratio(Colors.black, Colors.white),
+        closeTo(21.0, 0.05),
+      );
+      expect(
+        CalculateContrast.ratio(Colors.white, Colors.white),
+        closeTo(1.0, 0.01),
+      );
+      expect(
+        CalculateContrast.isLowContrast(Colors.white, Colors.white),
+        isTrue,
+      );
+      expect(
+        CalculateContrast.isLowContrast(Colors.black, Colors.white),
+        isFalse,
+      );
     });
   });
 }

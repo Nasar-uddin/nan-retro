@@ -53,3 +53,98 @@ final flutterThemeDataProvider = Provider<ThemeData>((ref) {
   final launcherTheme = ref.watch(activeLauncherThemeProvider);
   return AppThemeBuilder.build(launcherTheme);
 });
+
+/// Loads all built-in launcher themes once for the Theme Gallery.
+final builtInThemesProvider = FutureProvider<List<LauncherThemeData>>((ref) {
+  return ref.watch(themeRepositoryProvider).loadAllBuiltInThemes();
+});
+
+/// Persisted user-saved custom themes.
+final customThemesProvider =
+    NotifierProvider<CustomThemesNotifier, List<LauncherThemeData>>(
+      CustomThemesNotifier.new,
+    );
+
+class CustomThemesNotifier extends Notifier<List<LauncherThemeData>> {
+  @override
+  List<LauncherThemeData> build() {
+    return ref.watch(themeRepositoryProvider).getCustomThemes();
+  }
+
+  Future<void> saveCustomTheme(LauncherThemeData theme) async {
+    final repo = ref.read(themeRepositoryProvider);
+    await repo.saveCustomTheme(theme);
+    state = repo.getCustomThemes();
+  }
+
+  Future<void> deleteCustomTheme(String themeId) async {
+    final repo = ref.read(themeRepositoryProvider);
+    await repo.deleteCustomTheme(themeId);
+    state = repo.getCustomThemes();
+  }
+}
+
+/// Draft theme state for the Theme Editor.
+final themeEditorProvider =
+    NotifierProvider<ThemeEditorNotifier, LauncherThemeData>(
+      ThemeEditorNotifier.new,
+    );
+
+class ThemeEditorNotifier extends Notifier<LauncherThemeData> {
+  @override
+  LauncherThemeData build() {
+    return ref.read(activeLauncherThemeProvider);
+  }
+
+  void loadDraft(LauncherThemeData theme) {
+    state = theme;
+  }
+
+  void updateColors({
+    Color? backgroundTop,
+    Color? backgroundBottom,
+    Color? surface,
+    Color? primaryText,
+    Color? secondaryText,
+    Color? neonGlow,
+    Color? borderGlow,
+  }) {
+    state = state.copyWith(
+      backgroundTop: backgroundTop,
+      backgroundBottom: backgroundBottom,
+      surface: surface,
+      primaryText: primaryText,
+      secondaryText: secondaryText,
+      neonGlow: neonGlow,
+      borderGlow: borderGlow,
+    );
+  }
+
+  void updateDisplayFont(String font) {
+    state = state.copyWith(displayFont: font);
+  }
+
+  void updateBodyFont(String font) {
+    state = state.copyWith(bodyFont: font);
+  }
+
+  void updateIconStyle(String iconStyle) {
+    state = state.copyWith(iconStyle: iconStyle);
+  }
+
+  void updateEffects({
+    bool? showSunset,
+    bool? showGrid,
+    double? glowBlurRadius,
+    double? gridOpacity,
+    double? tileRadius,
+  }) {
+    state = state.copyWith(
+      showSunset: showSunset,
+      showGrid: showGrid,
+      glowBlurRadius: glowBlurRadius,
+      gridOpacity: gridOpacity,
+      tileRadius: tileRadius,
+    );
+  }
+}

@@ -44,4 +44,9 @@ abstract final class AppDimensions {
   static const double drawerHorizonFraction = 0.80;
   static const double drawerGridHeightFraction = 0.10;
   static const double drawerListIconSize = 40;
+
+  // Themes
+  static const double themeCardPreviewHeight = 96;
+  static const double colorSwatchSize = 32;
+  static const double editorPreviewHeight = 140;
 }

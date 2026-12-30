@@ -27,6 +27,51 @@ abstract final class ThemeKeys {
   static const String fontDisplayMonoton = 'Monoton';
   static const String fontBodySpaceMono = 'SpaceMono';
 
+  /// Bundled fonts available in the Theme Editor.
+  static const List<String> supportedFonts = <String>[
+    fontDisplayMonoton,
+    fontBodySpaceMono,
+  ];
+
+  // Icon styles
+  static const String iconStyleMonochrome = 'monochrome';
+  static const String iconStyleOriginal = 'original';
+
+  static const List<String> supportedIconStyles = <String>[
+    iconStyleMonochrome,
+    iconStyleOriginal,
+  ];
+
+  // Custom themes & contrast
+  static const String customThemeIdPrefix = 'custom_';
+  static const double minContrastRatio = 4.5;
+
+  /// Curated offline color swatches for the Theme Editor.
+  static const List<int> editorColorSwatches = <int>[
+    0xFF000000,
+    0xFF09061A,
+    0xFF170926,
+    0xFF250E44,
+    0xFF050D06,
+    0xFF0B1A0D,
+    0xFF008080,
+    0xFF000080,
+    0xFF9BBC0F,
+    0xFF8BAC0F,
+    0xFF0F380F,
+    0xFF306230,
+    0xFFC0C0C0,
+    0xFFFFF5FF,
+    0xFFD8FFD0,
+    0xFFE879F9,
+    0xFFD946EF,
+    0xFF39FF14,
+    0xFF00E5FF,
+    0xFFFFCC00,
+    0xFFFF3B30,
+    0xFFFF63B8,
+  ];
+
   // JSON keys
   static const String id = 'id';
   static const String name = 'name';

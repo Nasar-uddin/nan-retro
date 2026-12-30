@@ -27,4 +27,19 @@ final class ThemeRepositoryImpl implements ThemeRepository {
   Future<void> setActiveThemeId(String themeId) {
     return _dataSource.setActiveThemeId(themeId);
   }
+
+  @override
+  List<LauncherThemeData> getCustomThemes() {
+    return _dataSource.getCustomThemes();
+  }
+
+  @override
+  Future<void> saveCustomTheme(LauncherThemeData theme) {
+    return _dataSource.saveCustomTheme(theme);
+  }
+
+  @override
+  Future<void> deleteCustomTheme(String themeId) {
+    return _dataSource.deleteCustomTheme(themeId);
+  }
 }

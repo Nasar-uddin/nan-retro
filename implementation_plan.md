@@ -47,8 +47,8 @@ Flutter + Kotlin, Android 8.0 (API 26) and later, portrait phones, fully offline
 
 ## Phase 4: Themes and customization
 - [x] Add 8-bit Arcade, CRT, Handheld LCD and Desktop 90s.
-- [ ] Build the theme gallery and theme editor (colors, font, icon style, effects).
-- [ ] Add the low-contrast warning and "save as my theme".
+- [x] Build the theme gallery and theme editor (colors, font, icon style, effects).
+- [x] Add the low-contrast warning and "save as my theme".
 
 **Done when:** themes change instantly and survive a restart.
 

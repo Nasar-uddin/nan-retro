@@ -13,4 +13,13 @@ abstract interface class ThemeRepository {
 
   /// Persists [themeId] as the active theme.
   Future<void> setActiveThemeId(String themeId);
+
+  /// Returns all user-saved custom themes.
+  List<LauncherThemeData> getCustomThemes();
+
+  /// Saves or updates a user-created custom theme offline.
+  Future<void> saveCustomTheme(LauncherThemeData theme);
+
+  /// Deletes a saved custom theme by [themeId].
+  Future<void> deleteCustomTheme(String themeId);
 }
