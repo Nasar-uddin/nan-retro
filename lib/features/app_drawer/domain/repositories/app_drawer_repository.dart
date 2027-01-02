@@ -5,4 +5,5 @@ abstract interface class AppDrawerRepository {
   DrawerViewMode getViewMode();
   Future<void> saveViewMode(DrawerViewMode mode);
   int getDrawerColumns();
+  Future<void> saveDrawerColumns(int columns);
 }

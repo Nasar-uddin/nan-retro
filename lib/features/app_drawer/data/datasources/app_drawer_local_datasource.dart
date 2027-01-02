@@ -22,6 +22,19 @@ class AppDrawerLocalDataSource {
   int loadDrawerColumns() {
     final value = _prefs.getInt(StorageKeys.drawerColumns);
     if (value == null || value <= 0) return AppConstants.defaultDrawerColumns;
-    return value;
+    return value.clamp(
+      AppConstants.minDrawerColumns,
+      AppConstants.maxDrawerColumns,
+    );
+  }
+
+  Future<void> saveDrawerColumns(int columns) async {
+    await _prefs.setInt(
+      StorageKeys.drawerColumns,
+      columns.clamp(
+        AppConstants.minDrawerColumns,
+        AppConstants.maxDrawerColumns,
+      ),
+    );
   }
 }

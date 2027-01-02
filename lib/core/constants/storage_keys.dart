@@ -11,5 +11,8 @@ abstract final class StorageKeys {
   static const String favoritesRows = 'favorites_rows';
   static const String dockSlots = 'dock_slots';
   static const String drawerColumns = 'drawer_columns';
+  static const String swipeUpAction = 'swipe_up_action';
+  static const String swipeDownAction = 'swipe_down_action';
+  static const String doubleTapAction = 'double_tap_action';
   static const String onboardingCompleted = 'onboarding_completed';
 }

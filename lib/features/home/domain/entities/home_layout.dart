@@ -18,6 +18,22 @@ final class HomeLayout {
 
   int get maxFavorites => favoritesColumns * favoritesRows;
 
+  HomeLayout copyWith({
+    List<String>? favoriteKeys,
+    List<String>? dockKeys,
+    int? favoritesColumns,
+    int? favoritesRows,
+    int? dockSlots,
+  }) {
+    return HomeLayout(
+      favoriteKeys: favoriteKeys ?? this.favoriteKeys,
+      dockKeys: dockKeys ?? this.dockKeys,
+      favoritesColumns: favoritesColumns ?? this.favoritesColumns,
+      favoritesRows: favoritesRows ?? this.favoritesRows,
+      dockSlots: dockSlots ?? this.dockSlots,
+    );
+  }
+
   static const HomeLayout defaults = HomeLayout(
     favoriteKeys: <String>[],
     dockKeys: <String>[],

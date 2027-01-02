@@ -18,4 +18,9 @@ class AppDrawerRepositoryImpl implements AppDrawerRepository {
 
   @override
   int getDrawerColumns() => _localDataSource.loadDrawerColumns();
+
+  @override
+  Future<void> saveDrawerColumns(int columns) {
+    return _localDataSource.saveDrawerColumns(columns);
+  }
 }

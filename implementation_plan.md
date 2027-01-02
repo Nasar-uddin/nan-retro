@@ -53,8 +53,8 @@ Flutter + Kotlin, Android 8.0 (API 26) and later, portrait phones, fully offline
 **Done when:** themes change instantly and survive a restart.
 
 ## Phase 5: Launcher features
-- [ ] App options sheet: pin, rename, hide, app info, uninstall.
-- [ ] Settings, grid and dock layout, gestures.
+- [x] App options sheet: pin, rename, hide, app info, uninstall.
+- [x] Settings, grid and dock layout, gestures.
 - [ ] Onboarding: set as default, pick a theme.
 
 **Done when:** every version 1 page is usable.

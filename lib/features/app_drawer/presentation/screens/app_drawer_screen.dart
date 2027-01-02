@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:nan_retro/app/router/app_routes.dart';
 import 'package:nan_retro/core/constants/app_colors.dart';
 import 'package:nan_retro/core/constants/app_dimensions.dart';
 import 'package:nan_retro/core/constants/app_strings.dart';
@@ -12,6 +13,7 @@ import 'package:nan_retro/features/home/presentation/widgets/launcher_app_tile.d
 import 'package:nan_retro/features/launcher/domain/entities/installed_app.dart';
 import 'package:nan_retro/features/launcher/domain/usecases/launch_app.dart';
 import 'package:nan_retro/features/launcher/presentation/providers/launcher_providers.dart';
+import 'package:nan_retro/features/launcher/presentation/widgets/app_options_sheet.dart';
 import 'package:nan_retro/features/theme/domain/entities/retro_theme_extension.dart';
 
 /// App Drawer screen showing all installed apps in a switchable
@@ -148,8 +150,23 @@ class _AppDrawerScreenState extends ConsumerState<AppDrawerScreen> {
                           ),
                         ),
                       ),
+                      const PopupMenuDivider(),
+                      PopupMenuItem<String>(
+                        value: AppStrings.settingsMenuValue,
+                        child: Text(
+                          AppStrings.settingsTitle,
+                          style: TextStyle(
+                            fontFamily: retro.bodyFont,
+                            color: retro.primaryText,
+                          ),
+                        ),
+                      ),
                     ],
                     onMenuSelected: (value) {
+                      if (value == AppStrings.settingsMenuValue) {
+                        Navigator.of(context).pushNamed(AppRoutes.settings);
+                        return;
+                      }
                       ref
                           .read(drawerViewModeProvider.notifier)
                           .setViewMode(DrawerViewMode.fromStorage(value));
@@ -189,9 +206,11 @@ class _AppGridView extends StatelessWidget {
         mainAxisExtent: AppDimensions.dockHeight,
       ),
       itemBuilder: (context, index) {
+        final app = apps[index];
         return LauncherAppTile(
-          app: apps[index],
+          app: app,
           colorIndex: index,
+          onLongPress: () => showAppOptionsSheet(context, app),
         );
       },
     );
@@ -256,6 +275,7 @@ class _AppAlphabeticalListView extends ConsumerWidget {
 
         return InkWell(
           borderRadius: BorderRadius.circular(retro.tileRadius),
+          onLongPress: () => showAppOptionsSheet(context, app),
           onTap: () async {
             await ref.read(launchAppUseCaseProvider).call(
                   LaunchAppParams(

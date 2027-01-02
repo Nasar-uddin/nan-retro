@@ -13,6 +13,19 @@ final class InstalledApp {
   /// Unique identifier combining package and activity class name.
   String get componentKey => '$packageName/$className';
 
+  /// Returns a copy of this app with the given fields replaced.
+  InstalledApp copyWith({
+    String? packageName,
+    String? className,
+    String? label,
+  }) {
+    return InstalledApp(
+      packageName: packageName ?? this.packageName,
+      className: className ?? this.className,
+      label: label ?? this.label,
+    );
+  }
+
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;

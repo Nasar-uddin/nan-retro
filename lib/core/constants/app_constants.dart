@@ -2,15 +2,29 @@
 abstract final class AppConstants {
   static const String appName = 'NaN Launcher';
 
-  /// Default home screen favorites grid dimensions.
+  /// Default home screen favorites grid dimensions and bounds.
   static const int defaultFavoritesColumns = 4;
+  static const int minFavoritesColumns = 2;
+  static const int maxFavoritesColumns = 6;
   static const int defaultFavoritesRows = 2;
+  static const int minFavoritesRows = 1;
+  static const int maxFavoritesRows = 4;
 
-  /// Default dock slot count.
+  /// Default dock slot count and bounds.
   static const int defaultDockSlots = 4;
+  static const int minDockSlots = 2;
+  static const int maxDockSlots = 6;
 
-  /// Default app drawer grid column count.
+  /// Default app drawer grid column count and bounds.
   static const int defaultDrawerColumns = 4;
+  static const int minDrawerColumns = 3;
+  static const int maxDrawerColumns = 6;
+
+  /// Gesture action storage identifiers.
+  static const String gestureNone = 'none';
+  static const String gestureOpenAppDrawer = 'open_app_drawer';
+  static const String gestureOpenSettings = 'open_settings';
+  static const String gestureOpenThemeGallery = 'open_theme_gallery';
 
   /// Default built-in theme identifier.
   static const String defaultThemeId = 'synthwave';
@@ -48,11 +62,17 @@ abstract final class AppConstants {
     'DEC',
   ];
 
-  /// Minimum upward swipe velocity (logical px/s) to open the App Drawer.
+  /// Minimum upward swipe velocity (logical px/s) to trigger swipe-up gesture.
   static const double swipeUpVelocityThreshold = 250;
 
-  /// Minimum upward drag distance (logical px) to open the App Drawer.
+  /// Minimum upward drag distance (logical px) to trigger swipe-up gesture.
   static const double swipeUpDistanceThreshold = 60;
+
+  /// Minimum downward swipe velocity (logical px/s) to trigger swipe-down gesture.
+  static const double swipeDownVelocityThreshold = 250;
+
+  /// Minimum downward drag distance (logical px) to trigger swipe-down gesture.
+  static const double swipeDownDistanceThreshold = 60;
 
   /// Duration between clock tick checks on the Home screen.
   static const Duration clockTickInterval = Duration(seconds: 1);

@@ -7,10 +7,7 @@ class RetroDock extends StatelessWidget {
   const RetroDock({
     super.key,
     required this.children,
-    this.padding = const EdgeInsets.symmetric(
-      horizontal: AppDimensions.spaceMd,
-      vertical: AppDimensions.spaceMd,
-    ),
+    this.padding = const EdgeInsets.symmetric(vertical: AppDimensions.spaceMd),
   });
 
   final List<Widget> children;

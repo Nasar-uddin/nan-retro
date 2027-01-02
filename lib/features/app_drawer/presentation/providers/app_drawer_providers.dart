@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:nan_retro/core/constants/app_constants.dart';
 import 'package:nan_retro/core/di/core_providers.dart';
 import 'package:nan_retro/features/app_drawer/data/datasources/app_drawer_local_datasource.dart';
 import 'package:nan_retro/features/app_drawer/data/repositories/app_drawer_repository_impl.dart';
@@ -6,7 +7,7 @@ import 'package:nan_retro/features/app_drawer/domain/entities/drawer_view_mode.d
 import 'package:nan_retro/features/app_drawer/domain/repositories/app_drawer_repository.dart';
 import 'package:nan_retro/features/app_drawer/domain/usecases/filter_apps.dart';
 import 'package:nan_retro/features/launcher/domain/entities/installed_app.dart';
-import 'package:nan_retro/features/launcher/presentation/providers/launcher_providers.dart';
+import 'package:nan_retro/features/launcher/presentation/providers/app_preferences_providers.dart';
 
 /// Provides the App Drawer local data source.
 final appDrawerLocalDataSourceProvider = Provider<AppDrawerLocalDataSource>((ref) {
@@ -37,14 +38,32 @@ class DrawerViewModeNotifier extends Notifier<DrawerViewMode> {
   }
 }
 
-/// Configured column count for the App Drawer grid.
-final drawerColumnsProvider = Provider<int>((ref) {
-  return ref.watch(appDrawerRepositoryProvider).getDrawerColumns();
-});
+/// Persisted column count for the App Drawer grid.
+final drawerColumnsProvider =
+    NotifierProvider<DrawerColumnsNotifier, int>(
+  DrawerColumnsNotifier.new,
+);
+
+class DrawerColumnsNotifier extends Notifier<int> {
+  @override
+  int build() {
+    return ref.watch(appDrawerRepositoryProvider).getDrawerColumns();
+  }
+
+  Future<void> setColumns(int columns) async {
+    final clamped = columns.clamp(
+      AppConstants.minDrawerColumns,
+      AppConstants.maxDrawerColumns,
+    );
+    if (state == clamped) return;
+    await ref.read(appDrawerRepositoryProvider).saveDrawerColumns(clamped);
+    state = clamped;
+  }
+}
 
 /// Installed apps sorted alphabetically (case-insensitive) by display label.
 final sortedInstalledAppsProvider = Provider<List<InstalledApp>>((ref) {
-  final apps = ref.watch(installedAppsProvider).value ?? const <InstalledApp>[];
+  final apps = ref.watch(visibleInstalledAppsProvider);
   final sorted = List<InstalledApp>.from(apps)
     ..sort((a, b) => a.label.toLowerCase().compareTo(b.label.toLowerCase()));
   return sorted;

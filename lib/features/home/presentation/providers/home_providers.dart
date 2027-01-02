@@ -8,7 +8,7 @@ import 'package:nan_retro/features/home/data/repositories/home_repository_impl.d
 import 'package:nan_retro/features/home/domain/entities/home_layout.dart';
 import 'package:nan_retro/features/home/domain/repositories/home_repository.dart';
 import 'package:nan_retro/features/launcher/domain/entities/installed_app.dart';
-import 'package:nan_retro/features/launcher/presentation/providers/launcher_providers.dart';
+import 'package:nan_retro/features/launcher/presentation/providers/app_preferences_providers.dart';
 
 /// Formats a [DateTime] into uppercase retro date format, e.g. `WED · 30 DEC`.
 String formatRetroDate(DateTime date) {
@@ -59,13 +59,78 @@ class HomeLayoutNotifier extends Notifier<HomeLayout> {
 
   Future<void> setDockApps(List<String> appKeys) async {
     await ref.read(homeRepositoryProvider).saveDockApps(appKeys);
-    state = HomeLayout(
-      favoriteKeys: state.favoriteKeys,
-      dockKeys: List<String>.unmodifiable(appKeys),
-      favoritesColumns: state.favoritesColumns,
-      favoritesRows: state.favoritesRows,
-      dockSlots: state.dockSlots,
+    state = state.copyWith(dockKeys: List<String>.unmodifiable(appKeys));
+  }
+
+  Future<void> setFavoritesColumns(int columns) async {
+    final clamped = columns.clamp(
+      AppConstants.minFavoritesColumns,
+      AppConstants.maxFavoritesColumns,
     );
+    if (state.favoritesColumns == clamped) return;
+    await ref.read(homeRepositoryProvider).saveFavoritesColumns(clamped);
+    state = state.copyWith(favoritesColumns: clamped);
+  }
+
+  Future<void> setFavoritesRows(int rows) async {
+    final clamped = rows.clamp(
+      AppConstants.minFavoritesRows,
+      AppConstants.maxFavoritesRows,
+    );
+    if (state.favoritesRows == clamped) return;
+    await ref.read(homeRepositoryProvider).saveFavoritesRows(clamped);
+    state = state.copyWith(favoritesRows: clamped);
+  }
+
+  Future<void> setDockSlots(int slots) async {
+    final clamped = slots.clamp(
+      AppConstants.minDockSlots,
+      AppConstants.maxDockSlots,
+    );
+    if (state.dockSlots == clamped) return;
+    await ref.read(homeRepositoryProvider).saveDockSlots(clamped);
+    state = state.copyWith(dockSlots: clamped);
+  }
+
+  /// Pins [appKey] to Home favorites, returning `false` when the grid is full.
+  Future<bool> pinFavorite(
+    String appKey, {
+    required List<String> fallbackKeys,
+  }) async {
+    final current = state.favoriteKeys.isNotEmpty
+        ? List<String>.from(state.favoriteKeys)
+        : List<String>.from(fallbackKeys);
+    if (current.contains(appKey)) return true;
+    if (current.length >= state.maxFavorites) return false;
+    current.add(appKey);
+    await setFavorites(current);
+    return true;
+  }
+
+  /// Removes [appKey] from Home favorites.
+  Future<void> unpinFavorite(
+    String appKey, {
+    required List<String> fallbackKeys,
+  }) async {
+    final current = state.favoriteKeys.isNotEmpty
+        ? List<String>.from(state.favoriteKeys)
+        : List<String>.from(fallbackKeys);
+    if (!current.remove(appKey)) return;
+    await setFavorites(current);
+  }
+
+  /// Removes [appKey] from both Home favorites and dock lists (e.g. on hide).
+  Future<void> removeAppKey(String appKey) async {
+    if (state.favoriteKeys.contains(appKey)) {
+      await setFavorites(
+        state.favoriteKeys.where((key) => key != appKey).toList(),
+      );
+    }
+    if (state.dockKeys.contains(appKey)) {
+      await setDockApps(
+        state.dockKeys.where((key) => key != appKey).toList(),
+      );
+    }
   }
 }
 
@@ -91,7 +156,7 @@ final currentTimeProvider = StreamProvider<DateTime>((ref) {
 /// favorites have been explicitly saved yet.
 final homeFavoritesProvider = Provider<List<InstalledApp>>((ref) {
   final layout = ref.watch(homeLayoutProvider);
-  final apps = ref.watch(installedAppsProvider).value ?? const <InstalledApp>[];
+  final apps = ref.watch(visibleInstalledAppsProvider);
   if (apps.isEmpty) return const <InstalledApp>[];
 
   final byKey = <String, InstalledApp>{
@@ -108,7 +173,7 @@ final homeFavoritesProvider = Provider<List<InstalledApp>>((ref) {
     return resolved;
   }
 
-  final dockKeys = ref.watch(homeDockAppsProvider).map((a) => a.componentKey).toSet();
+  final dockKeys = _resolveDockApps(layout, apps).map((a) => a.componentKey).toSet();
   return apps
       .where((app) => !dockKeys.contains(app.componentKey))
       .take(layout.maxFavorites)
@@ -122,9 +187,15 @@ final homeFavoritesProvider = Provider<List<InstalledApp>>((ref) {
 /// slots from the remaining installed apps.
 final homeDockAppsProvider = Provider<List<InstalledApp>>((ref) {
   final layout = ref.watch(homeLayoutProvider);
-  final apps = ref.watch(installedAppsProvider).value ?? const <InstalledApp>[];
+  final apps = ref.watch(visibleInstalledAppsProvider);
   if (apps.isEmpty) return const <InstalledApp>[];
+  return _resolveDockApps(layout, apps);
+});
 
+List<InstalledApp> _resolveDockApps(
+  HomeLayout layout,
+  List<InstalledApp> apps,
+) {
   final byKey = <String, InstalledApp>{
     for (final app in apps) app.componentKey: app,
   };
@@ -159,7 +230,7 @@ final homeDockAppsProvider = Provider<List<InstalledApp>>((ref) {
   }
 
   return selected;
-});
+}
 
 InstalledApp? _findFirstMatchingApp(
   List<InstalledApp> apps,

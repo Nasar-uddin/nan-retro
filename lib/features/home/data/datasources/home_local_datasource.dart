@@ -14,17 +14,23 @@ class HomeLocalDataSource {
         _prefs.getStringList(StorageKeys.favoritesList) ?? const <String>[];
     final dockKeys =
         _prefs.getStringList(StorageKeys.dockAppsList) ?? const <String>[];
-    final favoritesColumns = _clampPositive(
+    final favoritesColumns = _clampRange(
       _prefs.getInt(StorageKeys.favoritesColumns),
-      AppConstants.defaultFavoritesColumns,
+      fallback: AppConstants.defaultFavoritesColumns,
+      min: AppConstants.minFavoritesColumns,
+      max: AppConstants.maxFavoritesColumns,
     );
-    final favoritesRows = _clampPositive(
+    final favoritesRows = _clampRange(
       _prefs.getInt(StorageKeys.favoritesRows),
-      AppConstants.defaultFavoritesRows,
+      fallback: AppConstants.defaultFavoritesRows,
+      min: AppConstants.minFavoritesRows,
+      max: AppConstants.maxFavoritesRows,
     );
-    final dockSlots = _clampPositive(
+    final dockSlots = _clampRange(
       _prefs.getInt(StorageKeys.dockSlots),
-      AppConstants.defaultDockSlots,
+      fallback: AppConstants.defaultDockSlots,
+      min: AppConstants.minDockSlots,
+      max: AppConstants.maxDockSlots,
     );
 
     return HomeLayout(
@@ -44,8 +50,43 @@ class HomeLocalDataSource {
     await _prefs.setStringList(StorageKeys.dockAppsList, appKeys);
   }
 
-  int _clampPositive(int? value, int fallback) {
+  Future<void> saveFavoritesColumns(int columns) async {
+    await _prefs.setInt(
+      StorageKeys.favoritesColumns,
+      columns.clamp(
+        AppConstants.minFavoritesColumns,
+        AppConstants.maxFavoritesColumns,
+      ),
+    );
+  }
+
+  Future<void> saveFavoritesRows(int rows) async {
+    await _prefs.setInt(
+      StorageKeys.favoritesRows,
+      rows.clamp(
+        AppConstants.minFavoritesRows,
+        AppConstants.maxFavoritesRows,
+      ),
+    );
+  }
+
+  Future<void> saveDockSlots(int slots) async {
+    await _prefs.setInt(
+      StorageKeys.dockSlots,
+      slots.clamp(
+        AppConstants.minDockSlots,
+        AppConstants.maxDockSlots,
+      ),
+    );
+  }
+
+  int _clampRange(
+    int? value, {
+    required int fallback,
+    required int min,
+    required int max,
+  }) {
     if (value == null || value <= 0) return fallback;
-    return value;
+    return value.clamp(min, max);
   }
 }

@@ -20,4 +20,19 @@ class HomeRepositoryImpl implements HomeRepository {
   Future<void> saveDockApps(List<String> appKeys) {
     return _localDataSource.saveDockApps(appKeys);
   }
+
+  @override
+  Future<void> saveFavoritesColumns(int columns) {
+    return _localDataSource.saveFavoritesColumns(columns);
+  }
+
+  @override
+  Future<void> saveFavoritesRows(int rows) {
+    return _localDataSource.saveFavoritesRows(rows);
+  }
+
+  @override
+  Future<void> saveDockSlots(int slots) {
+    return _localDataSource.saveDockSlots(slots);
+  }
 }

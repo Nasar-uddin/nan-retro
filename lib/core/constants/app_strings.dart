@@ -22,9 +22,36 @@ abstract final class AppStrings {
   static const String actionHide = 'Hide';
   static const String actionAppInfo = 'App info';
   static const String actionUninstall = 'Uninstall';
+  static const String renameAppTitle = 'Rename app';
+  static const String renameAppHint = 'App display name';
+  static const String resetName = 'Reset';
+  static const String appHiddenMessage = 'App hidden';
+  static const String appPinnedMessage = 'Pinned to Home';
+  static const String appUnpinnedMessage = 'Unpinned from Home';
+  static const String pinLimitReachedMessage = 'Home favorites grid is full';
 
   // Settings & Themes
   static const String settingsTitle = 'Settings';
+  static const String themesSection = 'THEMES';
+  static const String layoutSection = 'LAYOUT';
+  static const String gesturesSection = 'GESTURES';
+  static const String launcherSection = 'LAUNCHER';
+  static const String themeGallerySubtitle = 'Preview and apply themes';
+  static const String themeEditorSubtitle = 'Customize colors, fonts and effects';
+  static const String favoritesColumnsLabel = 'Favorites columns';
+  static const String favoritesRowsLabel = 'Favorites rows';
+  static const String dockSlotsLabel = 'Dock slots';
+  static const String drawerColumnsLabel = 'App drawer columns';
+  static const String swipeUpLabel = 'Swipe up';
+  static const String swipeDownLabel = 'Swipe down';
+  static const String doubleTapLabel = 'Double tap';
+  static const String gestureNoneLabel = 'None';
+  static const String gestureOpenAppDrawerLabel = 'Open App Drawer';
+  static const String gestureOpenSettingsLabel = 'Open Settings';
+  static const String gestureOpenThemeGalleryLabel = 'Open Theme Gallery';
+  static const String decreaseValue = 'Decrease';
+  static const String increaseValue = 'Increase';
+  static const String settingsMenuValue = 'settings';
   static const String themeGalleryTitle = 'Theme Gallery';
   static const String themeEditorTitle = 'Theme Editor';
   static const String builtInThemesSection = 'BUILT-IN THEMES';
